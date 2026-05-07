@@ -1,0 +1,25 @@
+namespace: zerotrust-demo
+
+frontend:
+  image: docker.io/library/alpine:3.20
+  port: 3000
+  command: []
+  args: []
+  runAsRoot: true
+
+backend:
+  image: ghcr.io/stefanprodan/podinfo:6.7.0
+  port: 4000
+  command: []
+  args: []
+
+database:
+  image: docker.io/library/postgres:16-alpine
+  port: 5432
+  command: []
+  args: []
+  env: []
+
+rbac:
+  misconfigured: true
+

@@ -1,0 +1,28 @@
+{{- if .Values.policies.kyverno.enabled.requireResources }}
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: {{ .Release.Name }}-require-resources
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  validationFailureAction: {{ .Values.policies.kyverno.validationFailureAction }}
+  background: true
+  rules:
+    - name: validate-resources
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+      validate:
+        message: "CPU and memory requests/limits are required on every container."
+        pattern:
+          spec:
+            containers:
+              - resources:
+                  requests:
+                    memory: "?*"
+                    cpu: "?*"
+                  limits:
+                    memory: "?*"
+                    cpu: "?*"
+{{- end }}

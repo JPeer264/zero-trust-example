@@ -1,0 +1,7 @@
+Ingress controller installed successfully!
+
+Make sure /etc/hosts contains:
+  127.0.0.1 frontend.zerotrust.local backend.zerotrust.local
+
+Next steps:
+  skaffold dev --default-repo=zerotrust.localhost:12345

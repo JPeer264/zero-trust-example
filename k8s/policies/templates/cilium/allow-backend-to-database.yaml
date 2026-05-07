@@ -1,0 +1,39 @@
+{{- if .Values.policies.cilium.allowBackendToDatabase }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-backend-to-database
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  endpointSelector:
+    matchLabels:
+      role: database
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            role: backend
+      toPorts:
+        - ports:
+            - port: {{ .Values.ports.database | quote }}
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: backend-egress-to-database
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  endpointSelector:
+    matchLabels:
+      role: backend
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            role: database
+      toPorts:
+        - ports:
+            - port: {{ .Values.ports.database | quote }}
+              protocol: TCP
+{{- end }}

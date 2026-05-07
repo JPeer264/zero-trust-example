@@ -1,0 +1,4 @@
+packages:
+  - bff-service
+  - db-service
+  - malware-service

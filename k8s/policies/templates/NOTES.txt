@@ -1,0 +1,21 @@
+Zero-trust policies deployed for namespace: {{ .Values.namespace }}
+
+Cilium network policies:
+  - default-deny-all (blocks all traffic by default)
+  - allow-dns (permits DNS lookups)
+  - allow-frontend-to-backend (frontend → backend:8080)
+  - allow-backend-to-database (backend → database:5432)
+  - allow-from-host (permits kubelet probes)
+
+Kyverno admission policies:
+  - disallow-privileged
+  - require-non-root
+  - require-resources
+  - disallow-latest-tag
+  - require-labels
+  - restrict-registries
+
+Optional: enforce PodSecurity on the namespace (blocks new privileged pods):
+  kubectl label ns {{ .Values.namespace }} \
+    pod-security.kubernetes.io/enforce=restricted \
+    pod-security.kubernetes.io/audit=restricted --overwrite

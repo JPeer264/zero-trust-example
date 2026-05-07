@@ -1,0 +1,9 @@
+dependencies:
+- name: cilium
+  repository: https://helm.cilium.io/
+  version: 1.16.5
+- name: kyverno
+  repository: https://kyverno.github.io/kyverno/
+  version: 3.3.4
+digest: sha256:2c1c63c3509f92bde57cba10ad3a11b49d8a40acd36e624f7e2a5e5a0336f814
+generated: "2026-05-03T11:04:58.150649+02:00"

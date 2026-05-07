@@ -1,0 +1,39 @@
+{{- if .Values.policies.cilium.allowFrontendToBackend }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-frontend-to-backend
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  endpointSelector:
+    matchLabels:
+      role: backend
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            role: frontend
+      toPorts:
+        - ports:
+            - port: {{ .Values.ports.backend | quote }}
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: frontend-egress-to-backend
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  endpointSelector:
+    matchLabels:
+      role: frontend
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            role: backend
+      toPorts:
+        - ports:
+            - port: {{ .Values.ports.backend | quote }}
+              protocol: TCP
+{{- end }}

@@ -1,0 +1,12 @@
+{
+  "name": "db-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulated database service that only accepts mTLS connections",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "generate-certs": "./generate-certs.sh"
+  }
+}

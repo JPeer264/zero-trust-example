@@ -1,0 +1,23 @@
+{{- if .Values.policies.kyverno.enabled.requireLabels }}
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: {{ .Release.Name }}-require-labels
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  validationFailureAction: {{ .Values.policies.kyverno.validationFailureAction }}
+  background: true
+  rules:
+    - name: require-app-and-owner
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+      validate:
+        message: "Pods must carry 'app.kubernetes.io/name' and 'owner' labels."
+        pattern:
+          metadata:
+            labels:
+              app.kubernetes.io/name: "?*"
+              owner: "?*"
+{{- end }}

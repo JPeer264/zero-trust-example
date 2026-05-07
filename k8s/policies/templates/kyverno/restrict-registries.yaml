@@ -1,0 +1,27 @@
+{{- if .Values.policies.kyverno.enabled.restrictRegistries }}
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: {{ .Release.Name }}-restrict-registries
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  validationFailureAction: {{ .Values.policies.kyverno.validationFailureAction }}
+  background: true
+  rules:
+    - name: validate-registries
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+      exclude:
+        any:
+          - resources:
+              namespaces:
+                {{- toYaml .Values.policies.kyverno.excludedNamespaces | nindent 16 }}
+      validate:
+        message: "Image must come from an allowed registry: {{ .Values.policies.kyverno.allowedRegistries }}"
+        pattern:
+          spec:
+            containers:
+              - image: {{ .Values.policies.kyverno.allowedRegistries | quote }}
+{{- end }}

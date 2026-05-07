@@ -1,0 +1,25 @@
+namespace: zerotrust-demo
+
+ports:
+  backend: "4000"
+  database: "3443"
+
+policies:
+  kyverno:
+    validationFailureAction: Enforce
+    enabled:
+      disallowPrivileged: true
+      requireNonRoot: true
+      requireResources: true
+      disallowLatestTag: true
+      requireLabels: true
+      restrictRegistries: true
+    allowedRegistries: "gcr.io/* | ghcr.io/* | registry.k8s.io/* | docker.io/library/* | zerotrust.localhost:12345/*"
+    excludedNamespaces:
+      - kube-system
+      - zerotrust-system
+  cilium:
+    defaultDeny: true
+    allowDns: true
+    allowFrontendToBackend: true
+    allowBackendToDatabase: true

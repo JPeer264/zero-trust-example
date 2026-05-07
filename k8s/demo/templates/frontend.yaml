@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "demo.labels" . | nindent 4 }}
+    app.kubernetes.io/name: react
+    app.kubernetes.io/component: frontend
+    owner: platform
+    role: frontend
+spec:
+  containers:
+    - name: frontend
+      image: {{ .Values.frontend.image }}
+      {{- if .Values.frontend.command }}
+      command: {{- toYaml .Values.frontend.command | nindent 8 }}
+      {{- end }}
+      {{- if .Values.frontend.args }}
+      args: {{- toYaml .Values.frontend.args | nindent 8 }}
+      {{- end }}
+      ports:
+        - containerPort: {{ .Values.frontend.port }}
+      {{- if not .Values.frontend.runAsRoot }}
+      securityContext:
+        {{- include "demo.podSecurityContextNobody" . | nindent 8 }}
+      {{- end }}
+      resources:
+        requests: { cpu: 50m, memory: 64Mi }
+        limits: { cpu: 200m, memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "demo.labels" . | nindent 4 }}
+spec:
+  selector:
+    role: frontend
+  ports:
+    - port: {{ .Values.frontend.port }}
+      targetPort: {{ .Values.frontend.port }}

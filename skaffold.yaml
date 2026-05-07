@@ -1,0 +1,43 @@
+apiVersion: skaffold/v4beta13
+kind: Config
+metadata:
+  name: zerotrust
+build:
+  artifacts:
+    - image: app
+      docker:
+        dockerfile: app/Dockerfile
+    - image: bff
+      context: bff-service
+      docker:
+        dockerfile: Dockerfile
+    - image: db
+      context: db-service
+      docker:
+        dockerfile: Dockerfile
+deploy:
+  helm:
+    releases:
+      - name: demo
+        chartPath: k8s/demo
+        namespace: zerotrust-system
+        createNamespace: true
+        wait: true
+        setValueTemplates:
+          frontend.image: "{{.IMAGE_REPO_app}}:{{.IMAGE_TAG_app}}"
+          frontend.port: "3000"
+          backend.image: "{{.IMAGE_REPO_bff}}:{{.IMAGE_TAG_bff}}"
+          backend.port: "4000"
+          database.image: "{{.IMAGE_REPO_db}}:{{.IMAGE_TAG_db}}"
+          database.port: "3443"
+portForward:
+  - resourceType: service
+    resourceName: hubble-ui
+    namespace: zerotrust-system
+    port: 80
+    localPort: 8080
+  - resourceType: service
+    resourceName: hubble-relay
+    namespace: zerotrust-system
+    port: 80
+    localPort: 4245

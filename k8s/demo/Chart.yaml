@@ -1,0 +1,9 @@
+apiVersion: v2
+name: demo
+description: Zero-trust demo application — frontend, backend, and database workloads.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - zero-trust
+  - demo

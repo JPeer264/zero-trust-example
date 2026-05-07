@@ -1,0 +1,39 @@
+# --- Sub-chart: Cilium --------------------------------------------------------
+# https://github.com/cilium/cilium/blob/main/install/kubernetes/cilium/values.yaml
+cilium:
+  enabled: true
+  kubeProxyReplacement: true
+  routingMode: tunnel
+  tunnelProtocol: vxlan
+  operator:
+    replicas: 1
+  ingressController:
+    enabled: false
+  # mTLS: WireGuard encryption for all pod-to-pod traffic
+  encryption:
+    enabled: true
+    type: wireguard
+  hubble:
+    enabled: true
+    relay:
+      enabled: true
+    ui:
+      enabled: true
+
+# --- Sub-chart: Kyverno -------------------------------------------------------
+# https://github.com/kyverno/kyverno/blob/main/charts/kyverno/values.yaml
+kyverno:
+  enabled: true
+  admissionController:
+    replicas: 1
+  backgroundController:
+    replicas: 1
+  cleanupController:
+    replicas: 1
+  reportsController:
+    replicas: 1
+  crds:
+    migration:
+      enabled: false
+  policyReportsCleanup:
+    enabled: false

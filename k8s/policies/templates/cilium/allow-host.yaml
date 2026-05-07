@@ -1,0 +1,14 @@
+{{- if .Values.policies.cilium.defaultDeny }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-from-host
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  endpointSelector: {}
+  ingress:
+    - fromEntities:
+        - host
+        - remote-node
+{{- end }}

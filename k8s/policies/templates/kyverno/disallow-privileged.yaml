@@ -1,0 +1,26 @@
+{{- if .Values.policies.kyverno.enabled.disallowPrivileged }}
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: {{ .Release.Name }}-disallow-privileged
+  labels: {{- include "policies.labels" . | nindent 4 }}
+spec:
+  validationFailureAction: {{ .Values.policies.kyverno.validationFailureAction }}
+  background: true
+  rules:
+    - name: privileged-containers
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+      validate:
+        message: "Privileged containers are not allowed."
+        pattern:
+          spec:
+            =(initContainers):
+              - =(securityContext):
+                  =(privileged): "false"
+            containers:
+              - =(securityContext):
+                  =(privileged): "false"
+{{- end }}

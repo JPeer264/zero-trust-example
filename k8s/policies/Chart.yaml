@@ -1,0 +1,11 @@
+apiVersion: v2
+name: policies
+description: Zero-trust policies and demo workloads — requires base chart to be installed first.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - zero-trust
+  - kyverno
+  - cilium
+  - policies

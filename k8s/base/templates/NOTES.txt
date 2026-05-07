@@ -1,0 +1,8 @@
+Base infrastructure installed successfully!
+
+Cilium CNI: {{ if .Values.cilium.enabled }}enabled{{ else }}disabled{{ end }}
+Kyverno:    {{ if .Values.kyverno.enabled }}enabled{{ else }}disabled{{ end }}
+
+Next steps:
+  kubectl wait --for=condition=Ready nodes --all --timeout=2m
+  kubectl wait --for=condition=Ready pods --all -A --timeout=5m

@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: database
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "demo.labels" . | nindent 4 }}
+    app.kubernetes.io/name: database
+    app.kubernetes.io/component: database
+    owner: platform
+    role: database
+spec:
+  containers:
+    - name: database
+      image: {{ .Values.database.image }}
+      {{- if .Values.database.command }}
+      command: {{- toYaml .Values.database.command | nindent 8 }}
+      {{- end }}
+      {{- if .Values.database.args }}
+      args: {{- toYaml .Values.database.args | nindent 8 }}
+      {{- end }}
+      ports:
+        - containerPort: {{ .Values.database.port }}
+      {{- if .Values.database.env }}
+      env: {{- toYaml .Values.database.env | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsUser: 1000
+        {{- include "demo.podSecurityContext" . | nindent 8 }}
+      resources:
+        requests: { cpu: 100m, memory: 128Mi }
+        limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: database
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "demo.labels" . | nindent 4 }}
+spec:
+  selector:
+    role: database
+  ports:
+    - port: {{ .Values.database.port }}
+      targetPort: {{ .Values.database.port }}

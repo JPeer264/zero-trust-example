@@ -1,0 +1,37 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: zerotrust
+servers: 1
+agents: 2
+image: rancher/k3s:v1.31.4-k3s1
+ports:
+  - port: 80:80
+    nodeFilters:
+      - loadbalancer
+  - port: 443:443
+    nodeFilters:
+      - loadbalancer
+registries:
+  create:
+    name: zerotrust.localhost
+    host: "0.0.0.0"
+    hostPort: "12345"
+options:
+  k3d:
+    wait: true
+    timeout: "60s"
+  k3s:
+    extraArgs:
+      - arg: --flannel-backend=none
+        nodeFilters:
+          - server:*
+      - arg: --disable-network-policy
+        nodeFilters:
+          - server:*
+      - arg: --disable=traefik
+        nodeFilters:
+          - server:*
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: true

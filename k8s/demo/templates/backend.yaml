@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "demo.labels" . | nindent 4 }}
+    app.kubernetes.io/name: bff
+    app.kubernetes.io/component: backend
+    owner: platform
+    role: backend
+spec:
+  containers:
+    - name: backend
+      image: {{ .Values.backend.image }}
+      {{- if .Values.backend.command }}
+      command: {{- toYaml .Values.backend.command | nindent 8 }}
+      {{- end }}
+      {{- if .Values.backend.args }}
+      args: {{- toYaml .Values.backend.args | nindent 8 }}
+      {{- end }}
+      ports:
+        - containerPort: {{ .Values.backend.port }}
+      securityContext:
+        runAsUser: 1000
+        {{- include "demo.podSecurityContext" . | nindent 8 }}
+      resources:
+        requests: { cpu: 50m, memory: 64Mi }
+        limits: { cpu: 200m, memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "demo.labels" . | nindent 4 }}
+spec:
+  selector:
+    role: backend
+  ports:
+    - port: {{ .Values.backend.port }}
+      targetPort: {{ .Values.backend.port }}

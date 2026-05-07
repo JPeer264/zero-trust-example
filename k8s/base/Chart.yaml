@@ -1,0 +1,20 @@
+apiVersion: v2
+name: base
+description: Base infrastructure for zero-trust demo — installs Cilium CNI and Kyverno policy engine.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - zero-trust
+  - kyverno
+  - cilium
+  - k3d
+dependencies:
+  - name: cilium
+    version: 1.16.5
+    repository: https://helm.cilium.io/
+    condition: cilium.enabled
+  - name: kyverno
+    version: 3.3.4
+    repository: https://kyverno.github.io/kyverno/
+    condition: kyverno.enabled

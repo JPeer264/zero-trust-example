@@ -1,0 +1,9 @@
+Demo application deployed to namespace: {{ .Values.namespace }}
+
+Components:
+  - react (vulnerable Next.js app)
+  - bff (backend-for-frontend service)
+  - database (simulated database on port 3443)
+
+Test connectivity:
+  kubectl exec -n {{ .Values.namespace }} frontend -- curl -s http://backend:4000/health

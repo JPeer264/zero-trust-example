@@ -1,0 +1,39 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontend
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "demo.labels" . | nindent 4 }}
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: frontend.zerotrust.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: {{ .Values.frontend.port }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: backend
+  namespace: {{ .Values.namespace }}
+  labels: {{- include "demo.labels" . | nindent 4 }}
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: backend.zerotrust.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  number: {{ .Values.backend.port }}
